@@ -27,8 +27,8 @@ def customer_signup_view(request):
         userForm=forms.CustomerUserForm(request.POST)
         customerForm=forms.CustomerForm(request.POST,request.FILES)
         if userForm.is_valid() and customerForm.is_valid():
-            user=userForm.save()
-            user.set_password(user.password)
+            user=userForm.save(commit=False)
+            user.set_password(userForm.cleaned_data['password'])
             user.save()
             customer=customerForm.save(commit=False)
             customer.user=user

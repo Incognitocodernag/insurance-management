@@ -1,3 +1,5 @@
+import re
+
 from django.contrib.auth.models import Group, User
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -84,6 +86,16 @@ class CustomerMutationTests(TestCase):
 
 
 class CustomerSignupTests(TestCase):
+    def test_signup_form_does_not_require_a_profile_picture(self):
+        response = self.client.get(reverse('customersignup'))
+        self.assertEqual(response.status_code, 200)
+        profile_picture_input = re.search(
+            r'<input\b[^>]*\bname="profile_pic"[^>]*>',
+            response.content.decode(),
+        )
+        self.assertIsNotNone(profile_picture_input)
+        self.assertNotRegex(profile_picture_input.group(0), r'\brequired(?:\s|=|>)')
+
     def test_invalid_signup_renders_validation_errors(self):
         response = self.client.post(reverse('customersignup'), {
             'first_name': '',
@@ -109,5 +121,19 @@ class CustomerSignupTests(TestCase):
         self.assertEqual(response.status_code, 302)
         user = User.objects.get(username='new-demo-user')
         self.assertTrue(user.check_password('local-demo-password'))
+        self.assertNotEqual(user.password, 'local-demo-password')
         self.assertTrue(user.groups.filter(name='CUSTOMER').exists())
         self.assertTrue(Customer.objects.filter(user=user).exists())
+
+    def test_weak_password_is_rejected_with_validation_error(self):
+        response = self.client.post(reverse('customersignup'), {
+            'first_name': 'Demo',
+            'last_name': 'User',
+            'username': 'new-demo-user',
+            'password': 'abc123',
+            'address': 'Demo Street',
+            'mobile': '0000000000',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('password', response.context['userForm'].errors)
+        self.assertFalse(User.objects.filter(username='new-demo-user').exists())

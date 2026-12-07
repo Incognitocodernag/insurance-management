@@ -83,11 +83,11 @@ class AdminAccessTests(TestCase):
 
 class AdminMutationTests(TestCase):
     def setUp(self):
-        customer_user = User.objects.create_user(
-            username='demo-customer', password='demo-password'
+        self.customer_user = User.objects.create_user(
+            username='demo-customer', password='original-demo-password'
         )
         self.customer = Customer.objects.create(
-            user=customer_user, address='Demo Street', mobile='0000000000'
+            user=self.customer_user, address='Demo Street', mobile='0000000000'
         )
         self.staff_user = User.objects.create_user(
             username='demo-staff', password='demo-password', is_staff=True
@@ -129,13 +129,52 @@ class AdminMutationTests(TestCase):
         self.assertTrue(Policy.objects.filter(pk=self.policy.pk).exists())
 
     def test_customer_cannot_delete_policy_with_post(self):
-        customer_user = User.objects.get(username='demo-customer')
-        self.client.force_login(customer_user)
+        self.client.force_login(self.customer_user)
         response = self.client.post(
             reverse('delete-policy', args=(self.policy.pk,))
         )
         self.assertIn(response.status_code, (302, 403))
         self.assertTrue(Policy.objects.filter(pk=self.policy.pk).exists())
+
+    def test_staff_profile_edit_preserves_password_when_password_is_blank(self):
+        self.client.force_login(self.staff_user)
+        response = self.client.post(
+            reverse('update-customer', args=(self.customer.pk,)),
+            {
+                'first_name': 'Updated',
+                'last_name': 'Customer',
+                'username': self.customer_user.username,
+                'new_password': '',
+                'address': 'Updated Street',
+                'mobile': '1111111111',
+            },
+        )
+        self.customer_user.refresh_from_db()
+        self.customer.refresh_from_db()
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(self.customer_user.check_password('original-demo-password'))
+        self.assertEqual(self.customer_user.first_name, 'Updated')
+        self.assertEqual(self.customer.address, 'Updated Street')
+
+    def test_staff_can_change_password_with_valid_new_password(self):
+        self.client.force_login(self.staff_user)
+        response = self.client.post(
+            reverse('update-customer', args=(self.customer.pk,)),
+            {
+                'first_name': 'Demo',
+                'last_name': 'Customer',
+                'username': self.customer_user.username,
+                'new_password': 'Updated-local-demo-password-123',
+                'address': 'Demo Street',
+                'mobile': '0000000000',
+            },
+        )
+        self.customer_user.refresh_from_db()
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            self.customer_user.check_password('Updated-local-demo-password-123')
+        )
+        self.assertFalse(self.customer_user.check_password('original-demo-password'))
 
 
 class PolicyRecordTests(TestCase):

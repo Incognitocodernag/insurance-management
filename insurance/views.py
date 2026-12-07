@@ -67,15 +67,17 @@ def admin_view_customer_view(request):
 def update_customer_view(request,pk):
     customer=CMODEL.Customer.objects.get(id=pk)
     user=CMODEL.User.objects.get(id=customer.user_id)
-    userForm=CFORM.CustomerUserForm(instance=user)
+    userForm=CFORM.CustomerUpdateUserForm(instance=user)
     customerForm=CFORM.CustomerForm(request.FILES,instance=customer)
     mydict={'userForm':userForm,'customerForm':customerForm}
     if request.method=='POST':
-        userForm=CFORM.CustomerUserForm(request.POST,instance=user)
+        userForm=CFORM.CustomerUpdateUserForm(request.POST,instance=user)
         customerForm=CFORM.CustomerForm(request.POST,request.FILES,instance=customer)
         if userForm.is_valid() and customerForm.is_valid():
-            user=userForm.save()
-            user.set_password(user.password)
+            user=userForm.save(commit=False)
+            new_password=userForm.cleaned_data.get('new_password')
+            if new_password:
+                user.set_password(new_password)
             user.save()
             customerForm.save()
             return redirect('admin-view-customer')
