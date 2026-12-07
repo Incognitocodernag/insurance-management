@@ -1,5 +1,9 @@
+import re
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib.auth.models import Group, User
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from customer.models import Customer
@@ -193,3 +197,15 @@ class PolicyRecordTests(TestCase):
         )
         record = PolicyRecord.objects.create(customer=customer, Policy=policy)
         self.assertEqual(str(record), 'Demo policy')
+
+
+class TemplateAssetTests(SimpleTestCase):
+    def test_templates_do_not_use_insecure_or_malformed_asset_urls(self):
+        templates_dir = Path(settings.BASE_DIR) / 'templates'
+        insecure_asset_url = re.compile(
+            r'''(?:src|href)\s*=\s*["'](?://|http://|https:https://)'''
+        )
+        for template_path in templates_dir.rglob('*.html'):
+            with self.subTest(template=template_path.name):
+                template = template_path.read_text(encoding='utf-8')
+                self.assertIsNone(insecure_asset_url.search(template))
