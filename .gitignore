@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Databases and uploaded data
+*.sqlite3
+*.sqlite3-journal
+*.db
+media/
+static/profile_pic/
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local tooling and plan scratch
+.superpowers/
+.idea/
+.vscode/
+.coverage
+htmlcov/
+Thumbs.db
+.DS_Store

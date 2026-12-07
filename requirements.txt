@@ -1,0 +1,8 @@
+Django==5.2.20
+Pillow==12.3.0
+asgiref==3.13.0
+django-widget-tweaks==1.6.0
+python-dotenv==1.2.4
+sqlparse==0.6.1
+tzdata==2026.6
+
