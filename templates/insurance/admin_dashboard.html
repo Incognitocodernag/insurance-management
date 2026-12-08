@@ -1,176 +1,113 @@
 {% extends 'insurance/adminbase.html' %}
-{% load widget_tweaks %}
+{% block title %}Staff Dashboard | Insurance Management System{% endblock title %}
+
 {% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Admin Dashboard</h1>
+    <p class="page-subtitle">Manage registered customers, insurance categories, policies, applications, and questions.</p>
+  </div>
+  <div class="d-flex flex-wrap" style="gap: 0.65rem;">
+    <a href="admin-add-policy" class="btn btn-ims-primary">
+      <i class="fas fa-plus mr-1"></i>Add Policy
+    </a>
+    <a href="admin-view-waiting-policy-holder" class="btn btn-ims-secondary">
+      <i class="fas fa-clock mr-1"></i>Pending Approvals
+    </a>
+  </div>
+</div>
 
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <link href="https://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <style type="text/css">
-      a:link {
-        text-decoration: none;
-      }
-  
-      .order-card {
-        color: rgb(255, 255, 255);
-      }
-  
-      .bg-c-blue {
-        background: #009688;
-      }
-  
-      .bg-c-green {
-        background:#4C51BF;
-      }
-  
-      .bg-c-yellow {
-        background: #F56565;
-      }
-  
-      .bg-c-pink {
-        background: #663a30;
-      }
-  
-  
-      .card {
-        
-        -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        /* border: 1px solid black; */
-        margin-bottom: 30px;
-        -webkit-transition: all 0.3s ease-in-out;
-        transition: all 0.3s ease-in-out;
-      }
-  
-      .card .card-block {
-        padding: 25px;
-      }
-  
-      .order-card i {
-        font-size: 26px;
-      }
-  
-      .f-left {
-        float: left;
-      }
-  
-      .f-right {
-        float: right;
-      }
-      header {
-      left: 0px;
-      right: 0px;
-    }
-    </style>
-  </head>
-
-
-  <div class="container">
-
-    
-    <div class="row">
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"> <a href="admin-view-customer" style="text-decoration: none;color:white;">Total Registered User</a> </h6>
-            <h2 class="text-right"><i  class="fas fa-users f-left"></i><span>{{total_user}}</span></h2>
-            
-          </div>
-        </div>
+<div class="section-kicker">Catalog &amp; Directory</div>
+<div class="row">
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-customer" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Total Registered User</span>
+        <span class="kpi-icon tint-blue"><i class="fas fa-users"></i></span>
       </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-policy" style="text-decoration: none;color:white;">Listed Policies</a> </h6>
-            <h2 class="text-right"><i class="fab fa-product-hunt f-left"></i><span>{{total_policy}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-category" style="text-decoration: none;color:white;">Listed Categories</a></h6>
-           <h2 class="text-right"><i class="fas fa-list-alt f-left"></i><span>{{total_category}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-question" style="text-decoration: none;color:white;">Total Question</a></h6>
-            <h2 class="text-right"><i class="fas fa-question-circle f-left"></i><span>{{total_question}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-
-      
-    </div>
-
-    <br>
-    <div class="row">
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"> <a href="admin-view-policy-holder" style="text-decoration: none;color:white;">Applied Policy Holder</a> </h6>
-            <h2 class="text-right"><i class="fas fa-user-cog f-left"></i><span>{{total_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-approved-policy-holder" style="text-decoration: none;color:white;">Approved Policy Holder</a> </h6>
-            <h2 class="text-right"><i class="fas fa-user-check f-left"></i><span>{{approved_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-disapproved-policy-holder" style="text-decoration: none;color:white;">Disapproved Policy Holder</a></h6>
-           <h2 class="text-right"><i class="fas fa-user-times f-left"></i><span>{{disapproved_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-blue order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-waiting-policy-holder" style="text-decoration: none;color:white;">Pending Policy Holder</a></h6>
-            <h2 class="text-right"><i class="fas fa-user-clock f-left"></i><span>{{waiting_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-
-      
-    </div>
-
-  
-
+      <div class="kpi-value">{{ total_user }}</div>
+      <div class="kpi-action">Manage customers &rarr;</div>
+    </a>
   </div>
 
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-policy" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Listed Policies</span>
+        <span class="kpi-icon tint-indigo"><i class="fas fa-file-contract"></i></span>
+      </div>
+      <div class="kpi-value">{{ total_policy }}</div>
+      <div class="kpi-action">View policy catalog &rarr;</div>
+    </a>
+  </div>
 
-<br><br><br><br><br><br>
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-category" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Listed Categories</span>
+        <span class="kpi-icon tint-slate"><i class="fas fa-layer-group"></i></span>
+      </div>
+      <div class="kpi-value">{{ total_category }}</div>
+      <div class="kpi-action">Browse categories &rarr;</div>
+    </a>
+  </div>
 
-<script src="https://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-question" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Total Question</span>
+        <span class="kpi-icon tint-blue"><i class="fas fa-comments"></i></span>
+      </div>
+      <div class="kpi-value">{{ total_question }}</div>
+      <div class="kpi-action">Review inquiries &rarr;</div>
+    </a>
+  </div>
+</div>
 
+<div class="section-kicker mt-2">Policy Application Pipeline</div>
+<div class="row">
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-policy-holder" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Applied Policy Holder</span>
+        <span class="kpi-icon tint-indigo"><i class="fas fa-clipboard-list"></i></span>
+      </div>
+      <div class="kpi-value">{{ total_policy_holder }}</div>
+      <div class="kpi-action">All applications &rarr;</div>
+    </a>
+  </div>
 
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-approved-policy-holder" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Approved Policy Holder</span>
+        <span class="kpi-icon tint-emerald"><i class="fas fa-check-circle"></i></span>
+      </div>
+      <div class="kpi-value">{{ approved_policy_holder }}</div>
+      <div class="kpi-action">View approved &rarr;</div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-disapproved-policy-holder" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Disapproved Policy Holder</span>
+        <span class="kpi-icon tint-rose"><i class="fas fa-times-circle"></i></span>
+      </div>
+      <div class="kpi-value">{{ disapproved_policy_holder }}</div>
+      <div class="kpi-action">View disapproved &rarr;</div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-xl-3 mb-4">
+    <a href="admin-view-waiting-policy-holder" class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Pending Policy Holder</span>
+        <span class="kpi-icon tint-amber"><i class="fas fa-hourglass-half"></i></span>
+      </div>
+      <div class="kpi-value">{{ waiting_policy_holder }}</div>
+      <div class="kpi-action">Review pending &rarr;</div>
+    </a>
+  </div>
+</div>
 {% endblock content %}

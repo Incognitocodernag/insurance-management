@@ -1,37 +1,64 @@
-<!DOCTYPE html>
-{% load static %}
-<html lang="en" dir="ltr">
+{% extends "insurance/publicbase.html" %}
+{% load widget_tweaks %}
+{% block title %}Contact Us | Insurance Management System{% endblock title %}
 
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-
-
-
-</head>
-
-<body>
-
-  {% include "insurance/navbar.html" %}
-  <br><br>
-
-  <center>
-    <h3 class='alert alert-success'>Send Us Your Valuable Feedback !</h3>
-
-    <form method="POST" autocomplete="off">
-      <!-- Very Important csrf Token -->
-      {% csrf_token %}
-      <div class="form-group">
-        <p>
-        <h3>{{ form.as_p }}</h3>
-        </p>
-        <br>
-        <input type="submit" value="Send Message" class='btn btn-primary btn-lg'>
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width: 920px;">
+    <div class="row align-items-stretch">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="feature-card h-100 d-flex flex-column justify-content-between" style="background: #0f172a; color: #e2e8f0; border-color: #0f172a;">
+          <div>
+            <span class="role-pill" style="background: rgba(37, 99, 235, 0.25); color: #93c5fd;">Customer Support</span>
+            <h1 class="h3 font-weight-bold text-white mt-3">Get in touch</h1>
+            <p class="small text-muted mt-2" style="color: #94a3b8 !important; line-height: 1.6;">
+              Have a question about policy plans, eligibility, or your application? Send us a message using this form and our team will review it.
+            </p>
+          </div>
+          <div class="pt-4 border-top" style="border-color: rgba(255,255,255,0.12) !important;">
+            <div class="small" style="color: #cbd5e1;">
+              <i class="fas fa-comments mr-2 text-info"></i>Already registered? Sign in to ask policy questions and track replies in Question History.
+            </div>
+          </div>
+        </div>
       </div>
-    </form>
-  </center>
 
-  {% include "insurance/footer.html" %}
-</body>
+      <div class="col-lg-7">
+        <div class="form-card h-100" style="max-width: none;">
+          <h2 class="h5 font-weight-bold text-dark mb-1">Send Us a Message</h2>
+          <p class="text-muted small mb-4">Fill in your name, email address, and inquiry below.</p>
 
-</html>
+          <form method="POST" autocomplete="off">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="alert alert-danger py-2 small" role="alert">
+              <strong>Please correct the highlighted fields:</strong>
+              {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+              <label class="form-label-clean" for="{{ form.Name.id_for_label }}">Name</label>
+              {% render_field form.Name class="form-control" placeholder="Your full name" %}
+            </div>
+
+            <div class="form-group">
+              <label class="form-label-clean" for="{{ form.Email.id_for_label }}">Email</label>
+              {% render_field form.Email class="form-control" placeholder="you@example.com" %}
+            </div>
+
+            <div class="form-group">
+              <label class="form-label-clean" for="{{ form.Message.id_for_label }}">Message</label>
+              {% render_field form.Message class="form-control" rows="4" placeholder="How can we help you?" %}
+            </div>
+
+            <button type="submit" class="btn btn-ims-primary btn-block py-2 mt-2">
+              <i class="fas fa-paper-plane mr-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

@@ -1,73 +1,91 @@
-<!DOCTYPE html>
+{% extends "insurance/publicbase.html" %}
 {% load widget_tweaks %}
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <style>
+{% block title %}Customer Sign Up | Insurance Management System{% endblock title %}
 
-        form{
-           margin: 50px; 
-          
-        }
-
-    </style>
-  </head>
-  <body>
-    {% include "insurance/navbar.html" %}
- 
-
-
-<br><br><br>
-<h3 style="text-align: center;color: red;">CUSTOMER SIGNUP</h3>
-<form method="POST" autocomplete="off" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div class="form-row">
-      <div class="form-group col-md-6">
-        <label for="username">Username</label>
-        {% render_field userForm.username|attr:'required:true'  class="form-control" placeholder="Username" %}
-      </div>
-      <div class="form-group col-md-6">
-        <label for="inputPassword4">Password</label>
-        {% render_field userForm.password|attr:'required:true'  class="form-control" placeholder="Password" %}
-      </div>
+{% block content %}
+<section class="auth-stage">
+  <div class="auth-card auth-card-wide">
+    <div class="text-center mb-4">
+      <span class="role-pill role-pill-customer"><i class="fas fa-user-plus"></i> Customer Registration</span>
+      <h1 class="h4 font-weight-bold text-dark mt-3 mb-1">Create Your Customer Account</h1>
+      <p class="text-muted small mb-0">Register to browse available policies, submit applications, and contact staff.</p>
     </div>
 
-    <div class="form-row">
+    <form method="POST" autocomplete="off" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if userForm.errors or customerForm.errors %}
+      <div class="alert alert-danger" role="alert">
+        <strong>Please correct the errors below:</strong>
+        <ul class="mb-0 mt-1 small">
+          {% for field in userForm %}
+            {% for error in field.errors %}
+              <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in userForm.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+          {% for field in customerForm %}
+            {% for error in field.errors %}
+              <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in customerForm.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="form-row">
         <div class="form-group col-md-6">
-          <label for="first_name">First Name</label>
-          {% render_field userForm.first_name|attr:'required:true'  class="form-control" placeholder="First Name" autocomplete="off" %}
+          <label class="form-label-clean" for="username">Username</label>
+          {% render_field userForm.username|attr:'required:true' class="form-control" placeholder="Choose a username" %}
         </div>
         <div class="form-group col-md-6">
-          <label for="last_name">Last Name</label>
-          {% render_field userForm.last_name|attr:'required:true'  class="form-control" placeholder="Last Name" autocomplete="off" %}
+          <label class="form-label-clean" for="inputPassword4">Password</label>
+          {% render_field userForm.password|attr:'required:true' class="form-control" placeholder="Create a strong password" %}
+          <small class="form-text text-muted">Minimum 8 characters; cannot be entirely numeric or common.</small>
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group col-md-6">
-          <label for="mobile">Contact</label>
-          {% render_field customerForm.mobile|attr:'required:true'  class="form-control" placeholder="Contact" autocomplete="off" %}
+          <label class="form-label-clean" for="first_name">First Name</label>
+          {% render_field userForm.first_name|attr:'required:true' class="form-control" placeholder="First Name" autocomplete="off" %}
         </div>
         <div class="form-group col-md-6">
-          <label for="address">Address</label>
-          {% render_field customerForm.address|attr:'required:true'  class="form-control" placeholder="Address" autocomplete="off" %}
+          <label class="form-label-clean" for="last_name">Last Name</label>
+          {% render_field userForm.last_name|attr:'required:true' class="form-control" placeholder="Last Name" autocomplete="off" %}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label class="form-label-clean" for="mobile">Contact Number</label>
+          {% render_field customerForm.mobile|attr:'required:true' class="form-control" placeholder="Phone number" autocomplete="off" %}
+        </div>
+        <div class="form-group col-md-6">
+          <label class="form-label-clean" for="address">Address</label>
+          {% render_field customerForm.address|attr:'required:true' class="form-control" placeholder="City / Street address" autocomplete="off" %}
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group col-md-12">
-          <label for="profile_pic">Profile Picture</label>
-          {% render_field customerForm.profile_pic class="form-control" placeholder="" %}
+          <label class="form-label-clean" for="profile_pic">Profile Picture <span class="text-muted font-weight-normal">(optional)</span></label>
+          {% render_field customerForm.profile_pic class="form-control" %}
         </div>
-        
       </div>
 
+      <button type="submit" class="btn btn-ims-primary btn-block py-2 mt-2">
+        <i class="fas fa-user-check mr-2"></i>Create Account
+      </button>
+    </form>
 
-    <button type="submit" class="btn btn-primary">Sign Up</button>
-  </form>
-
-
-<br><br>
-{% include "insurance/footer.html" %}
-  </body>
-</html>
+    <div class="text-center mt-4 pt-3 border-top small text-muted">
+      Already have a customer account? <a href="/customer/customerlogin" class="font-weight-semibold">Sign in here</a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

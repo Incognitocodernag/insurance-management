@@ -1,86 +1,65 @@
 {% extends 'insurance/adminbase.html' %}
+{% block title %}Customers | Insurance Management System{% endblock title %}
+
 {% block content %}
-{%load static%}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Registered Customers</h1>
+    <p class="page-subtitle">View registered customer accounts, update profile details, or remove test entries.</p>
+  </div>
+</div>
 
-<head>
-  <link href="https://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-    label #sidebar_btn {
-      z-index: 1;
-      color: #fff;
-      position: fixed;
-      cursor: pointer;
-      left: 300px;
-      padding-left: 60px;
-      margin-top:15px;
-      font-size: 20px;
-      
-      transition: 0.5s;
-      transition-property: color;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h4 class="text-center">Customers</h4>
-    </div>
-    <table class="table table-hover table-bordered table-striped" id="dev-table">
-      <thead class="thead-dark">
+<div class="data-card">
+  <div class="data-card-header">
+    <h2 class="data-card-title">Customer Directory</h2>
+    <span class="badge badge-light border text-muted px-2 py-1">{{ customers|length }} Customer{% if customers|length != 1 %}s{% endif %}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table ims-table" id="dev-table">
+      <thead>
         <tr>
-
           <th>Name</th>
           <th>Profile Picture</th>
           <th>Contact</th>
           <th>Address</th>
-         
-          <th>Update</th>
-          <th>Delete</th>
+          <th class="text-right">Update</th>
+          <th class="text-right">Delete</th>
         </tr>
       </thead>
-      {% for t in customers %}
-      <tr>
-
-        <td> {{t.get_name}}</td>
-        <td>
-          {% if t.profile_pic %}
-          <img src="{{ t.profile_pic.url }}" alt="Profile Pic" height="40px" width="40px" />
-          {% else %}
-          <span class="text-muted">No image</span>
-          {% endif %}
-        </td>
-        <td>{{t.mobile}}</td>
-        <td>{{t.address}}</td>
-        
-        <td><a class="btn btn-success btn-sm" href="{% url 'update-customer' t.id  %}"><span class="fa fa-edit"></span></a></td>
-        <td>
-          <form method="post" action="{% url 'delete-customer' t.id %}">
-            {% csrf_token %}
-            <button class="btn btn-danger btn-sm" type="submit" aria-label="Delete customer"><span class="fa fa-trash"></span></button>
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
+      <tbody>
+        {% for t in customers %}
+        <tr>
+          <td class="font-weight-semibold">{{ t.get_name }}</td>
+          <td>
+            {% if t.profile_pic %}
+              <img src="{{ t.profile_pic.url }}" alt="Profile Pic" class="rounded" height="38" width="38" style="object-fit: cover;">
+            {% else %}
+              <span class="badge badge-light border text-muted">No image</span>
+            {% endif %}
+          </td>
+          <td class="tabular-nums">{{ t.mobile }}</td>
+          <td class="text-muted">{{ t.address }}</td>
+          <td class="text-right">
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'update-customer' t.id %}" title="Edit customer">
+              <i class="fas fa-edit"></i>
+            </a>
+          </td>
+          <td class="text-right">
+            <form method="post" action="{% url 'delete-customer' t.id %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger btn-sm" type="submit" aria-label="Delete customer" title="Delete customer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-5">No registered customers yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
     </table>
   </div>
 </div>
-
-<br><br><br><br><br><br>
 {% endblock content %}

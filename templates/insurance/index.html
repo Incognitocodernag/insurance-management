@@ -1,51 +1,114 @@
-<!DOCTYPE html>
-{% load static %}
-<html lang="en" dir="ltr">
+{% extends "insurance/publicbase.html" %}
+{% block title %}Insurance Management System{% endblock title %}
 
-<style>
-        .xyz{
-          margin-bottom: 0px;
-          background-image: url('{% static "image/homepage.jpg" %}');
-          background-size: cover;
-          background-repeat: no-repeat;
-        }
-</style>
-<body>
-  {% include "insurance/navbar.html" %}
-<br>
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="hero-eyebrow">
+          <i class="fas fa-shield-alt"></i>
+          <span>Health &middot; Life &middot; Auto Coverage</span>
+        </div>
+        <h1 class="hero-title">
+          Insurance coverage, <span>clear and accessible.</span>
+        </h1>
+        <p class="hero-lead">
+          Compare insurance plans across health, life, and motor categories, submit your policy application online, and monitor approval updates from one dashboard.
+        </p>
+        <div class="d-flex flex-wrap align-items-center" style="gap: 0.85rem;">
+          <a href="/customer/customersignup" class="btn btn-ims-primary px-4 py-3">
+            <i class="fas fa-user-plus mr-2"></i>Create Customer Account
+          </a>
+          <a href="/customer/customerlogin" class="btn btn-ims-secondary px-4 py-3">
+            Customer Sign In
+          </a>
+        </div>
+        <div class="mt-4 d-flex flex-wrap align-items-center text-muted small" style="gap: 1.25rem;">
+          <span><i class="fas fa-check-circle text-success mr-1"></i> Clear Policy Terms</span>
+          <span><i class="fas fa-check-circle text-success mr-1"></i> Application Tracking</span>
+          <span><a href="/adminlogin" class="font-weight-semibold text-primary"><i class="fas fa-user-shield mr-1"></i>Admin Portal &rarr;</a></span>
+        </div>
+      </div>
 
-<section id="section-jumbotron" class="jumbotron jumbotron-fluid d-flex justify-content-center align-items-center ">
-  <div class="container text-center">
-    <h2 class="display-3 text-danger">Insurance Management System</h2>
+      <div class="col-lg-6">
+        <div class="hero-preview-card">
+          <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+            <div>
+              <div class="text-uppercase small font-weight-bold text-muted" style="letter-spacing: 0.06em;">Coverage Options</div>
+              <div class="h6 font-weight-bold mb-0 mt-1 text-dark">Explore Insurance Categories</div>
+            </div>
+            <a href="/customer/apply-policy" class="small font-weight-semibold text-primary">View Plans &rarr;</a>
+          </div>
 
-    <p class="display-4 d-none d-sm-block">Using Python Django</p>
-    
-    <p class="lead">Sign Up now to start applying for your first policy</p>
+          <a href="/customer/apply-policy" class="preview-step text-decoration-none">
+            <span class="preview-step-icon tint-blue"><i class="fas fa-heartbeat"></i></span>
+            <div class="flex-grow-1">
+              <div class="font-weight-bold text-dark small">Health Insurance</div>
+              <div class="text-muted small">Coverage plans tailored for medical care and hospitalization protection.</div>
+            </div>
+          </a>
 
-  
-    
-    <a href="/customer/customersignup" class="btn btn-lg btn-danger" style="border-radius: 0%;"><i class="fa fa-user" aria-hidden="true"></i> Sign Up as Customer</a>
-    
-    <br>
-    
-    <br><br>
+          <a href="/customer/apply-policy" class="preview-step text-decoration-none">
+            <span class="preview-step-icon tint-emerald"><i class="fas fa-umbrella"></i></span>
+            <div class="flex-grow-1">
+              <div class="font-weight-bold text-dark small">Life Insurance</div>
+              <div class="text-muted small">Term protection plans designed to safeguard your family's financial future.</div>
+            </div>
+          </a>
 
-    <p class="lead text-center"> “Getting insurance is YOUR responsibility to your FAMILY and LOVED ONES. You may hate it, BUT it is your responsibility.”
-    </p>
-  
-  <p class="text-center">- Jeremian Say</p>
-  </div>  
+          <a href="/customer/apply-policy" class="preview-step text-decoration-none">
+            <span class="preview-step-icon tint-indigo"><i class="fas fa-car"></i></span>
+            <div class="flex-grow-1">
+              <div class="font-weight-bold text-dark small">Auto Insurance</div>
+              <div class="text-muted small">Vehicle protection plans with transparent sum assurance and tenure details.</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- 
-<div class="jumbotron" style="margin-top: 0px;margin-bottom: 0px;">
+<section class="py-5">
+  <div class="container py-2">
+    <div class="text-center mb-5">
+      <div class="section-kicker">How It Works</div>
+      <h2 class="h3 font-weight-bold text-dark">Manage your policies in three simple steps</h2>
+      <p class="text-muted mx-auto mb-0" style="max-width: 600px;">
+        Review available plans, apply online from your customer account, and stay informed on every update.
+      </p>
+    </div>
 
- 
-  
-</div> -->
-  {% include "insurance/footer.html" %}
-
-
-</body>
-
-</html>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon-box tint-blue"><i class="fas fa-list-alt"></i></div>
+          <h3 class="h6 font-weight-bold text-dark">1. Compare Plans Clearly</h3>
+          <p class="text-muted small mb-0">
+            Browse categorized insurance policies with clear sum assurance, premium amounts, and tenure periods before applying.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon-box tint-emerald"><i class="fas fa-check-double"></i></div>
+          <h3 class="h6 font-weight-bold text-dark">2. Track Application Status</h3>
+          <p class="text-muted small mb-0">
+            Follow every policy application from submission through review directly inside your personal Application History.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon-box tint-indigo"><i class="fas fa-headset"></i></div>
+          <h3 class="h6 font-weight-bold text-dark">3. Direct Policy Support</h3>
+          <p class="text-muted small mb-0">
+            Send policy or application questions from your portal and view responses anytime in Question History.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

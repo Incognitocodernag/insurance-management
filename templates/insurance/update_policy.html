@@ -1,83 +1,52 @@
 {% extends 'insurance/adminbase.html' %}
 {% load widget_tweaks %}
+{% block title %}Edit Policy | Insurance Management System{% endblock title %}
+
 {% block content %}
-<head>
-  <style media="screen">
-    input[type=text], select,input[type=number] ,input[type=password], textarea{
-    width: 100%;
-    padding: 12px 20px;
-    margin: 8px 0;
-    display: inline-block;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-  }
-
-  input[type=submit] {
-    width: 100%;
-    background-color: #4CAF50;
-    color: white;
-    padding: 14px 20px;
-    margin: 8px 0;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  input[type=submit]:hover {
-    background-color: #45a049;
-  }
-
-
-   label #sidebar_btn {
-      z-index: 1;
-      color: #fff;
-      position: fixed;
-      cursor: pointer;
-      left: 300px;
-      padding-left: 60px;
-      margin-top:15px;
-      font-size: 20px;
-      
-      transition: 0.5s;
-      transition-property: color;
-    }
-    .left_area{
-      margin-top:8px;
-    }
-  </style>
-
-
-</head>
-
-<br><br>
-<h3 style="text-align:center;">UPDATE POLICY</h3>
-<div>
-  <form method="post" autocomplete="off" enctype="multipart/form-data" style="margin-left:200px;margin-right:200px;">
-      {% csrf_token %}
-        <label for="course_name">Category</label>
-      {% render_field policyForm.category class="form-control" placeholder="Life Insurance" %}
-
-        <label for="course_name">Policy Name</label>
-      {% render_field policyForm.policy_name class="form-control" placeholder="Jeevan Surbhi" %}
-
-     <label for="course_name">Sum Assurance</label>
-      {% render_field policyForm.sum_assurance class="form-control" placeholder="100000" %}
-
-    <label for="course_name">Premium</label>
-      {% render_field policyForm.premium class="form-control" placeholder="5000" %}
-
-          <label for="course_name">Tenure</label>
-      {% render_field policyForm.tenure class="form-control" placeholder="12" %}
-
-
-        
-<br><br>
-    <input type="submit" value="Update">
-  </form>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Update Policy</h1>
+    <p class="page-subtitle">Edit policy parameters stored in the catalog.</p>
+  </div>
+  <a href="/admin-update-policy" class="btn btn-ims-secondary">&larr; Back</a>
 </div>
 
+<div class="form-card">
+  <form method="post" autocomplete="off" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if policyForm.errors %}
+    <div class="alert alert-danger py-2 small" role="alert">{{ policyForm.errors }}</div>
+    {% endif %}
 
+    <div class="form-group">
+      <label class="form-label-clean" for="{{ policyForm.category.id_for_label }}">Category</label>
+      {% render_field policyForm.category class="form-control" %}
+    </div>
 
-<br><br><br><br><br><br><br><br>
+    <div class="form-group">
+      <label class="form-label-clean" for="{{ policyForm.policy_name.id_for_label }}">Policy Name</label>
+      {% render_field policyForm.policy_name class="form-control" %}
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-4">
+        <label class="form-label-clean" for="{{ policyForm.sum_assurance.id_for_label }}">Sum Assurance</label>
+        {% render_field policyForm.sum_assurance class="form-control" %}
+      </div>
+      <div class="form-group col-md-4">
+        <label class="form-label-clean" for="{{ policyForm.premium.id_for_label }}">Premium</label>
+        {% render_field policyForm.premium class="form-control" %}
+      </div>
+      <div class="form-group col-md-4">
+        <label class="form-label-clean" for="{{ policyForm.tenure.id_for_label }}">Tenure (Years)</label>
+        {% render_field policyForm.tenure class="form-control" %}
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-2" style="gap: 0.75rem;">
+      <a href="/admin-update-policy" class="btn btn-ims-secondary">Cancel</a>
+      <button type="submit" class="btn btn-ims-primary px-4">Save Changes</button>
+    </div>
+  </form>
+</div>
 {% endblock content %}

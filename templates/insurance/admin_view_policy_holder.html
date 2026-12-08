@@ -1,79 +1,76 @@
 {% extends 'insurance/adminbase.html' %}
+{% block title %}Policy Holder Records | Insurance Management System{% endblock title %}
+
 {% block content %}
-{%load static%}
-
-<head>
-  <link href="https://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h4 class="text-center">Policy Holder Record</h4>
-    </div>
-    <table class="table table-hover table-bordered table-striped" id="dev-table">
-      <thead class="thead-dark">
-        <tr>
-        <th>#</th>
-          <th>Policy</th>
-          <th>Customer</th>
-          <th> Applied Date</th>
-          <th>Status</th>
-          <th class="text-right">Action</th>
-        </tr>
-      </thead>
-      {% for t in policyrecords %}
-      <tr>
-        <td> {{ forloop.counter }}</td>
-        <td> {{t.Policy}}</td>
-        <td> {{t.customer}}</td>
-        
-        <td>{{t.creation_date}}</td>
-        <td>{{t.status}}</td>
-
-                    {% if t.status == 'Pending' %}
-                <td class="text-right">
-                    <form method="post" action="{% url 'approve-request' t.id %}" class="d-inline">
-                      {% csrf_token %}
-                      <button class="btn btn-success btn-sm badge-pill" style="width: 120px;" type="submit">Approve</button>
-                    </form>
-                    <form method="post" action="{% url 'reject-request' t.id %}" class="d-inline">
-                      {% csrf_token %}
-                      <button class="btn btn-danger btn-sm badge-pill" style="width: 80px;" type="submit">Reject</button>
-                    </form>
-                </td>              
-
-                {% else %}
-                <td class="text-right">
-                <span style="color:red;font-size:18px;" class="label success">{{t.status}}</span></td>
-                
-
-                {% endif %}
-
-
-      </tr>
-      {% endfor %}
-    </table>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Policy Holder Records</h1>
+    <p class="page-subtitle">Review customer policy applications and issue explicit Approve or Reject decisions.</p>
+  </div>
+  <div class="d-flex flex-wrap" style="gap: 0.5rem;">
+    <a href="admin-view-approved-policy-holder" class="btn btn-ims-secondary btn-sm">Approved</a>
+    <a href="admin-view-waiting-policy-holder" class="btn btn-ims-secondary btn-sm">Pending</a>
+    <a href="admin-view-disapproved-policy-holder" class="btn btn-ims-secondary btn-sm">Disapproved</a>
   </div>
 </div>
 
-<br><br><br><br><br><br>
+<div class="data-card">
+  <div class="data-card-header">
+    <h2 class="data-card-title">All Policy Applications</h2>
+    <span class="badge badge-light border text-muted px-2 py-1">{{ policyrecords|length }} Application{% if policyrecords|length != 1 %}s{% endif %}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table ims-table" id="dev-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Policy</th>
+          <th>Customer</th>
+          <th>Applied Date</th>
+          <th>Status</th>
+          <th class="text-right">Action / Decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in policyrecords %}
+        <tr>
+          <td class="text-muted tabular-nums">{{ forloop.counter }}</td>
+          <td class="font-weight-semibold">{{ t.Policy }}</td>
+          <td>{{ t.customer }}</td>
+          <td class="text-muted">{{ t.creation_date }}</td>
+          <td>
+            {% if t.status == 'Approved' %}
+              <span class="status-pill status-approved">Approved</span>
+            {% elif t.status == 'Disapproved' %}
+              <span class="status-pill status-disapproved">Disapproved</span>
+            {% else %}
+              <span class="status-pill status-pending">{{ t.status }}</span>
+            {% endif %}
+          </td>
+          <td class="text-right">
+            {% if t.status == 'Pending' %}
+              <form method="post" action="{% url 'approve-request' t.id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-ims-emerald btn-sm px-3" type="submit">Approve</button>
+              </form>
+              <form method="post" action="{% url 'reject-request' t.id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-outline-danger btn-sm px-3" type="submit">Reject</button>
+              </form>
+            {% elif t.status == 'Approved' %}
+              <span class="status-pill status-approved">Approved</span>
+            {% else %}
+              <span class="status-pill status-disapproved">{{ t.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-5">No policy applications found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock content %}

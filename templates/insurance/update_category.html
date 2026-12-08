@@ -1,69 +1,32 @@
 {% extends 'insurance/adminbase.html' %}
 {% load widget_tweaks %}
+{% block title %}Edit Category | Insurance Management System{% endblock title %}
+
 {% block content %}
-<head>
-  <style media="screen">
-    input[type=text], select,input[type=number] ,input[type=password], textarea{
-    width: 100%;
-    padding: 12px 20px;
-    margin: 8px 0;
-    display: inline-block;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-  }
-
-  input[type=submit] {
-    width: 100%;
-    background-color: #4CAF50;
-    color: white;
-    padding: 14px 20px;
-    margin: 8px 0;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  input[type=submit]:hover {
-    background-color: #45a049;
-  }
-
-
-   label #sidebar_btn {
-      z-index: 1;
-      color: #fff;
-      position: fixed;
-      cursor: pointer;
-      left: 300px;
-      padding-left: 60px;
-      margin-top:15px;
-      font-size: 20px;
-      
-      transition: 0.5s;
-      transition-property: color;
-    }
-    .left_area{
-      margin-top:8px;
-    }
-  </style>
-
-
-</head>
-
-<br><br>
-<h3 style="text-align:center;">UPDATE CATEGORY</h3>
-<div>
-  <form method="post" autocomplete="off" enctype="multipart/form-data" style="margin-left:200px;margin-right:200px;">
-      {% csrf_token %}
-        <label for="first_name">Category Name</label>
-        {% render_field categoryForm.category_name class="form-control" %}
-        
-<br><br>
-    <input type="submit" value="Update">
-  </form>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Update Category</h1>
+    <p class="page-subtitle">Modify the selected insurance category name.</p>
+  </div>
+  <a href="/admin-update-category" class="btn btn-ims-secondary">&larr; Back</a>
 </div>
 
+<div class="form-card">
+  <form method="post" autocomplete="off" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if categoryForm.errors %}
+    <div class="alert alert-danger py-2 small" role="alert">{{ categoryForm.errors }}</div>
+    {% endif %}
 
+    <div class="form-group">
+      <label class="form-label-clean" for="{{ categoryForm.category_name.id_for_label }}">Category Name</label>
+      {% render_field categoryForm.category_name class="form-control" %}
+    </div>
 
-<br><br><br><br><br><br><br><br>
+    <div class="d-flex justify-content-end" style="gap: 0.75rem;">
+      <a href="/admin-update-category" class="btn btn-ims-secondary">Cancel</a>
+      <button type="submit" class="btn btn-ims-primary px-4">Save Changes</button>
+    </div>
+  </form>
+</div>
 {% endblock content %}

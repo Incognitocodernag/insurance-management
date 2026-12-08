@@ -274,7 +274,11 @@ def update_question_view(request,pk):
             question.save()
            
             return redirect('admin-question')
-    return render(request,'insurance/update_question.html',{'questionForm':questionForm})
+    return render(
+        request,
+        'insurance/update_question.html',
+        {'questionForm': questionForm, 'question': question},
+    )
 
 
 
@@ -293,7 +297,8 @@ def contactus_view(request):
             email = sub.cleaned_data['Email']
             name=sub.cleaned_data['Name']
             message = sub.cleaned_data['Message']
-            send_mail(str(name)+' || '+str(email),message,settings.EMAIL_HOST_USER, settings.EMAIL_RECEIVING_USER, fail_silently = False)
+            recipients = settings.EMAIL_RECEIVING_USER or ['office@localhost.invalid']
+            send_mail(str(name)+' || '+str(email),message,settings.EMAIL_HOST_USER, recipients, fail_silently = False)
             return render(request, 'insurance/contactussuccess.html')
     return render(request, 'insurance/contactus.html', {'form':sub})
 

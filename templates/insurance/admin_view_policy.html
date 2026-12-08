@@ -1,61 +1,54 @@
 {% extends 'insurance/adminbase.html' %}
+{% block title %}Policies | Insurance Management System{% endblock title %}
+
 {% block content %}
-{%load static%}
-
-<head>
-  <link href="https://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
-
-  <style media="screen">
-    a:link {
-      text-decoration: none;
-    }
-
-    h6 {
-      text-align: center;
-    }
-
-    .row {
-      margin: 100px;
-    }
-  </style>
-</head>
-
-<div class="container">
-  <div class="panel panel-primary">
-    <div class="panel-heading">
-      <h4 class="text-center">Policies</h4>
-    </div>
-    <table class="table table-hover table-bordered table-striped" id="dev-table">
-      <thead class="thead-dark">
-        <tr>
-        <th>#</th>
-          <th>Policy Name</th>
-          <th> Category</th>
-          <th> Sum Assurance</th>
-          <th> Premium</th>
-          <th> Tenure</th>
-          <th> Creation Date</th>
-          
-        </tr>
-      </thead>
-      {% for t in policies %}
-      <tr>
-        <td> {{ forloop.counter }}</td>
-        <td> {{t.policy_name}}</td>
-        <td> {{t.category}}</td>
-        <td> {{t.sum_assurance}}</td>
-        <td> {{t.premium}}</td>
-        <td> {{t.tenure}}</td>
-        <td>{{t.creation_date}}</td>
-      </tr>
-      {% endfor %}
-    </table>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Listed Policies</h1>
+    <p class="page-subtitle">Active insurance plans visible to customers in the Apply Policy catalog.</p>
+  </div>
+  <div class="d-flex" style="gap: 0.65rem;">
+    <a href="admin-add-policy" class="btn btn-ims-primary"><i class="fas fa-plus mr-1"></i>Add Policy</a>
+    <a href="admin-update-policy" class="btn btn-ims-secondary">Edit Policies</a>
   </div>
 </div>
 
-<br><br><br><br><br><br>
+<div class="data-card">
+  <div class="data-card-header">
+    <h2 class="data-card-title">Policy Catalog</h2>
+    <span class="badge badge-light border text-muted px-2 py-1">{{ policies|length }} Plan{% if policies|length != 1 %}s{% endif %}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table ims-table" id="dev-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Policy Name</th>
+          <th>Category</th>
+          <th>Sum Assurance</th>
+          <th>Premium</th>
+          <th>Tenure (Yrs)</th>
+          <th>Creation Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in policies %}
+        <tr>
+          <td class="text-muted tabular-nums">{{ forloop.counter }}</td>
+          <td class="font-weight-semibold">{{ t.policy_name }}</td>
+          <td><span class="badge badge-light border text-dark px-2 py-1">{{ t.category }}</span></td>
+          <td class="tabular-nums font-weight-semibold">{{ t.sum_assurance }}</td>
+          <td class="tabular-nums">{{ t.premium }}</td>
+          <td class="tabular-nums">{{ t.tenure }}</td>
+          <td class="text-muted">{{ t.creation_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center text-muted py-5">No policies configured yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock content %}

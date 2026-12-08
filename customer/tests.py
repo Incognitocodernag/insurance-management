@@ -136,4 +136,13 @@ class CustomerSignupTests(TestCase):
         })
         self.assertEqual(response.status_code, 200)
         self.assertIn('password', response.context['userForm'].errors)
+        self.assertContains(response, 'Please correct the errors below:')
         self.assertFalse(User.objects.filter(username='new-demo-user').exists())
+
+    def test_invalid_login_renders_error_message(self):
+        response = self.client.post(reverse('customerlogin'), {
+            'username': 'missing-user',
+            'password': 'wrong-password',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Please enter a correct')

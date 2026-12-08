@@ -180,6 +180,38 @@ class AdminMutationTests(TestCase):
         )
         self.assertFalse(self.customer_user.check_password('original-demo-password'))
 
+    def test_update_question_prefills_and_updates_comment(self):
+        question = Question.objects.create(
+            customer=self.customer,
+            description='Sample question',
+            admin_comment='Initial demo reply',
+        )
+        self.client.force_login(self.staff_user)
+        get_resp = self.client.get(reverse('update-question', args=(question.pk,)))
+        self.assertEqual(get_resp.status_code, 200)
+        self.assertContains(get_resp, 'Initial demo reply')
+
+        post_resp = self.client.post(
+            reverse('update-question', args=(question.pk,)),
+            {'description': 'Sample question', 'admin_comment': 'Updated demo reply'},
+        )
+        self.assertEqual(post_resp.status_code, 302)
+        question.refresh_from_db()
+        self.assertEqual(question.admin_comment, 'Updated demo reply')
+
+    def test_contactus_succeeds_with_empty_receiving_list(self):
+        with self.settings(
+            EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+            EMAIL_RECEIVING_USER=[],
+        ):
+            response = self.client.post('/contactus', {
+                'Name': 'Demo Visitor',
+                'Email': 'visitor@demo.invalid',
+                'Message': 'Testing contact form delivery.',
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Your message sent successfully')
+
 
 class PolicyRecordTests(TestCase):
     def test_string_representation_is_text(self):
@@ -209,3 +241,14 @@ class TemplateAssetTests(SimpleTestCase):
             with self.subTest(template=template_path.name):
                 template = template_path.read_text(encoding='utf-8')
                 self.assertIsNone(insecure_asset_url.search(template))
+
+    def test_templates_do_not_reference_missing_background_or_misordered_bootstrap_js(self):
+        templates_dir = Path(settings.BASE_DIR) / 'templates'
+        for template_path in templates_dir.rglob('*.html'):
+            with self.subTest(template=template_path.name):
+                template = template_path.read_text(encoding='utf-8')
+                self.assertNotIn('background.png', template)
+                bootstrap_pos = template.find('bootstrap.min.js')
+                jquery_pos = template.find('jquery')
+                if bootstrap_pos != -1 and jquery_pos != -1:
+                    self.assertLess(jquery_pos, bootstrap_pos)
